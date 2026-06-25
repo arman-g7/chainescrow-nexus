@@ -1,0 +1,58 @@
+openapi: 3.0.3
+info:
+  title: ChainEscrow Nexus API
+  version: 1.0.0
+  description: REST API for monitoring ERC-20 escrow trades, token transfers, and platform statistics.
+servers:
+  - url: http://localhost:8080
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: Service is healthy
+  /metrics:
+    get:
+      summary: Prometheus metrics endpoint
+      responses:
+        '200':
+          description: Metrics response
+  /api/trades:
+    get:
+      summary: List escrow trades
+      responses:
+        '200':
+          description: List of trades
+  /api/trades/{id}:
+    get:
+      summary: Get trade by trade ID
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Trade details
+        '404':
+          description: Trade not found
+  /api/transfers/{address}:
+    get:
+      summary: Get token transfers for an address
+      parameters:
+        - name: address
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: List of transfer events
+  /api/stats:
+    get:
+      summary: Get platform statistics
+      responses:
+        '200':
+          description: Aggregate trade statistics
